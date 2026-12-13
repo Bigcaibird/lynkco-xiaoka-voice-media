@@ -1,0 +1,11 @@
+.DS_Store
+*.apk
+*.idsig
+*.pk8
+*.pem
+*.jks
+*.keystore
+build/
+out/
+classes/
+dex/
