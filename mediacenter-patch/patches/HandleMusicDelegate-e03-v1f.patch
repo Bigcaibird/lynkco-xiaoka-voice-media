@@ -1,0 +1,499 @@
+--- a/smali/ecarx/xsf/mediacenter/media/delegate/HandleMusicDelegate.smali
++++ b/smali/ecarx/xsf/mediacenter/media/delegate/HandleMusicDelegate.smali
+@@ -122,7 +122,16 @@
+ 
+     :goto_1
+     if-eqz v0, :cond_2
++
++    invoke-direct {v1, v2, v3}, Lecarx/xsf/mediacenter/media/delegate/HandleMusicDelegate;->h2(II)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_wcf
++
++    return-void
+ 
++    :cond_wcf
+     if-nez v3, :cond_2
+ 
+     .line 191
+@@ -1018,6 +1027,17 @@
+     .line 106
+     :cond_9
+     :goto_3
++    iget v0, p1, Lecarx/xsf/mediacenter/vr/QMusicResult;->sourceType:I
++
++    invoke-direct {p0, p1, v0}, Lecarx/xsf/mediacenter/media/delegate/HandleMusicDelegate;->i2(Lecarx/xsf/mediacenter/vr/QMusicResult;I)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_vrf
++
++    return v3
++
++    :cond_vrf
+     invoke-static {}, Lecarx/xsf/mediacenter/manager/WeCarFlowAtomicAbilityManager;->jumpToTecent()V
+ 
+     .line 107
+@@ -1233,9 +1253,461 @@
+     .line 75
+     :cond_5
+     :goto_1
++    iget v0, p1, Lecarx/xsf/mediacenter/vr/QMusicResult;->sourceType:I
++
++    invoke-direct {p0, p1, v0}, Lecarx/xsf/mediacenter/media/delegate/HandleMusicDelegate;->j2(Lecarx/xsf/mediacenter/vr/QMusicResult;I)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_vrs
++
++    return v4
++
++    :cond_vrs
+     sget-object v0, Lecarx/xsf/mediacenter/manager/WeCarFlowAtomicAbilityManager;->INSTANCE:Lecarx/xsf/mediacenter/manager/WeCarFlowAtomicAbilityManager;
+ 
+     invoke-virtual {v0, p1}, Lecarx/xsf/mediacenter/manager/WeCarFlowAtomicAbilityManager;->searchMusic(Lecarx/xsf/mediacenter/vr/QMusicResult;)V
+ 
+     return v4
++.end method
++
++.method private h2(II)Z
++    .locals 10
++
++    const/4 v9, 0x0
++
++    iget-object v0, p0, Lecarx/xsf/mediacenter/media/delegate/HandleMusicDelegate;->musicIntentMap:Ljava/util/HashMap;
++
++    if-nez v0, :cond_0
++
++    return v9
++
++    :cond_0
++    new-instance v1, Ljava/util/ArrayList;
++
++    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
++
++    invoke-virtual {v0}, Ljava/util/HashMap;->entrySet()Ljava/util/Set;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
++
++    move-result-object v2
++
++    :cond_1
++    :goto_0
++    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_6
++
++    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Ljava/util/Map$Entry;
++
++    if-eqz v0, :cond_1
++
++    invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
++
++    move-result-object v3
++
++    check-cast v3, Lecarx/xsf/mediacenter/vr/IMusicIntentObserver;
++
++    if-eqz v3, :cond_1
++
++    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
++
++    move-result-object v4
++
++    check-cast v4, [I
++
++    if-eqz v4, :cond_1
++
++    array-length v5, v4
++
++    const/4 v6, 0x0
++
++    const/4 v7, 0x0
++
++    const/4 v8, 0x0
++
++    :goto_1
++    if-ge v6, v5, :cond_4
++
++    aget v0, v4, v6
++
++    if-ne v0, p1, :cond_2
++
++    const/4 v7, 0x1
++
++    :cond_2
++    const/16 v9, 0x112f
++
++    if-ne v0, v9, :cond_3
++
++    const/4 v8, 0x1
++
++    :cond_3
++    add-int/lit8 v6, v6, 0x1
++
++    goto :goto_1
++
++    :cond_4
++    if-eqz v7, :cond_5
++
++    if-eqz v8, :cond_5
++
++    :try_start_0
++    invoke-interface {v3, p2}, Lecarx/xsf/mediacenter/vr/IMusicIntentObserver;->handleCtrlApp(I)Z
++
++    const-string v0, "VRControlMusicManager"
++
++    const-string v4, "declared ctrl dispatch hit"
++
++    invoke-static {v0, v4}, Lecarx/xsf/mediacenter/utils/LogUtil;->d(Ljava/lang/String;Ljava/lang/String;)V
++    :try_end_0
++    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :catch_0
++    move-exception v0
++
++    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    invoke-virtual {v0}, Landroid/os/RemoteException;->printStackTrace()V
++
++    :cond_5
++    const/4 v9, 0x0
++
++    goto :goto_0
++
++    :cond_6
++    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v1
++
++    :goto_2
++    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_7
++
++    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Lecarx/xsf/mediacenter/vr/IMusicIntentObserver;
++
++    iget-object v2, p0, Lecarx/xsf/mediacenter/media/delegate/HandleMusicDelegate;->musicIntentMap:Ljava/util/HashMap;
++
++    invoke-virtual {v2, v0}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
++
++    goto :goto_2
++
++    :cond_7
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++.method private i2(Lecarx/xsf/mediacenter/vr/QMusicResult;I)Z
++    .locals 10
++
++    const/4 v9, 0x0
++
++    iget-object v0, p0, Lecarx/xsf/mediacenter/media/delegate/HandleMusicDelegate;->musicIntentMap:Ljava/util/HashMap;
++
++    if-nez v0, :cond_0
++
++    return v9
++
++    :cond_0
++    new-instance v1, Ljava/util/ArrayList;
++
++    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
++
++    invoke-virtual {v0}, Ljava/util/HashMap;->entrySet()Ljava/util/Set;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
++
++    move-result-object v2
++
++    :cond_1
++    :goto_0
++    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_6
++
++    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Ljava/util/Map$Entry;
++
++    if-eqz v0, :cond_1
++
++    invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
++
++    move-result-object v3
++
++    check-cast v3, Lecarx/xsf/mediacenter/vr/IMusicIntentObserver;
++
++    if-eqz v3, :cond_1
++
++    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
++
++    move-result-object v4
++
++    check-cast v4, [I
++
++    if-eqz v4, :cond_1
++
++    array-length v5, v4
++
++    const/4 v6, 0x0
++
++    const/4 v7, 0x0
++
++    const/4 v8, 0x0
++
++    :goto_1
++    if-ge v6, v5, :cond_4
++
++    aget v0, v4, v6
++
++    if-ne v0, p2, :cond_2
++
++    const/4 v7, 0x1
++
++    :cond_2
++    const/16 v9, 0x112f
++
++    if-ne v0, v9, :cond_3
++
++    const/4 v8, 0x1
++
++    :cond_3
++    add-int/lit8 v6, v6, 0x1
++
++    goto :goto_1
++
++    :cond_4
++    if-eqz v7, :cond_5
++
++    if-eqz v8, :cond_5
++
++    :try_start_0
++    invoke-interface {v3, p1}, Lecarx/xsf/mediacenter/vr/IMusicIntentObserver;->handlePlayMusic(Lecarx/xsf/mediacenter/vr/QMusicResult;)Z
++
++    const-string v0, "VRControlMusicManager"
++
++    const-string v4, "declared play dispatch hit"
++
++    invoke-static {v0, v4}, Lecarx/xsf/mediacenter/utils/LogUtil;->d(Ljava/lang/String;Ljava/lang/String;)V
++    :try_end_0
++    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :catch_0
++    move-exception v0
++
++    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    invoke-virtual {v0}, Landroid/os/RemoteException;->printStackTrace()V
++
++    :cond_5
++    const/4 v9, 0x0
++
++    goto :goto_0
++
++    :cond_6
++    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v1
++
++    :goto_2
++    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_7
++
++    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Lecarx/xsf/mediacenter/vr/IMusicIntentObserver;
++
++    iget-object v2, p0, Lecarx/xsf/mediacenter/media/delegate/HandleMusicDelegate;->musicIntentMap:Ljava/util/HashMap;
++
++    invoke-virtual {v2, v0}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
++
++    goto :goto_2
++
++    :cond_7
++    const/4 v0, 0x0
++
++    return v0
+ .end method
++
++.method private j2(Lecarx/xsf/mediacenter/vr/QMusicResult;I)Z
++    .locals 10
++
++    const/4 v9, 0x0
++
++    iget-object v0, p0, Lecarx/xsf/mediacenter/media/delegate/HandleMusicDelegate;->musicIntentMap:Ljava/util/HashMap;
++
++    if-nez v0, :cond_0
++
++    return v9
++
++    :cond_0
++    new-instance v1, Ljava/util/ArrayList;
++
++    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
++
++    invoke-virtual {v0}, Ljava/util/HashMap;->entrySet()Ljava/util/Set;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
++
++    move-result-object v2
++
++    :cond_1
++    :goto_0
++    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_6
++
++    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Ljava/util/Map$Entry;
++
++    if-eqz v0, :cond_1
++
++    invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
++
++    move-result-object v3
++
++    check-cast v3, Lecarx/xsf/mediacenter/vr/IMusicIntentObserver;
++
++    if-eqz v3, :cond_1
++
++    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
++
++    move-result-object v4
++
++    check-cast v4, [I
++
++    if-eqz v4, :cond_1
++
++    array-length v5, v4
++
++    const/4 v6, 0x0
++
++    const/4 v7, 0x0
++
++    const/4 v8, 0x0
++
++    :goto_1
++    if-ge v6, v5, :cond_4
++
++    aget v0, v4, v6
++
++    if-ne v0, p2, :cond_2
++
++    const/4 v7, 0x1
++
++    :cond_2
++    const/16 v9, 0x112f
++
++    if-ne v0, v9, :cond_3
++
++    const/4 v8, 0x1
++
++    :cond_3
++    add-int/lit8 v6, v6, 0x1
++
++    goto :goto_1
++
++    :cond_4
++    if-eqz v7, :cond_5
++
++    if-eqz v8, :cond_5
++
++    :try_start_0
++    invoke-interface {v3, p1}, Lecarx/xsf/mediacenter/vr/IMusicIntentObserver;->handleSearchMusic(Lecarx/xsf/mediacenter/vr/QMusicResult;)Z
++
++    const-string v0, "VRControlMusicManager"
++
++    const-string v4, "declared search dispatch hit"
++
++    invoke-static {v0, v4}, Lecarx/xsf/mediacenter/utils/LogUtil;->d(Ljava/lang/String;Ljava/lang/String;)V
++    :try_end_0
++    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :catch_0
++    move-exception v0
++
++    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    invoke-virtual {v0}, Landroid/os/RemoteException;->printStackTrace()V
++
++    :cond_5
++    const/4 v9, 0x0
++
++    goto :goto_0
++
++    :cond_6
++    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v1
++
++    :goto_2
++    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_7
++
++    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Lecarx/xsf/mediacenter/vr/IMusicIntentObserver;
++
++    iget-object v2, p0, Lecarx/xsf/mediacenter/media/delegate/HandleMusicDelegate;->musicIntentMap:Ljava/util/HashMap;
++
++    invoke-virtual {v2, v0}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
++
++    goto :goto_2
++
++    :cond_7
++    const/4 v0, 0x0
++
++    return v0
++.end method
