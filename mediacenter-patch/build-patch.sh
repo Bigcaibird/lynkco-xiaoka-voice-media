@@ -56,7 +56,7 @@ import re, sys
 p = sys.argv[1]
 txt = open(p, encoding="utf-8").read()
 def bump(m):
-    return f"{m.group(1)}{int(m.group(2)) + 1}{m.group(3)}"
+    return f"{m.group(1)}20990101{m.group(3)}"
 txt2, n = re.subn(r"(versionCode:\s*['\"]?)(\d+)(['\"]?)", bump, txt, count=1)
 assert n == 1, "versionCode not found in apktool.yml"
 open(p, "w", encoding="utf-8").write(txt2)
